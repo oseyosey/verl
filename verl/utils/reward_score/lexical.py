@@ -135,6 +135,7 @@ except ImportError:
 _DEFAULT_TOKENIZER = None
 _HAS_TOKENIZER = None  # None = not checked yet, True = available, False = unavailable
 _TOKENIZER_LOAD_ATTEMPTED = False
+_DEBUG_LEXICAL = False
 
 
 def _get_default_tokenizer():
@@ -355,6 +356,12 @@ METRIC_PROFILES = {
         "length_threshold": 2.0
     },
     # Trio v3 with unique n-gram coverage (prevents repetition reward hacking in ngarm hacking)
+    "trio_v3_unique_ratio_penalty_1.25": {
+        "metrics": ["lexical_token_overlap_ref", "lexical_lcs_ratio", "lexical_unique_ngram_coverage_ref"],
+        "weights": [1.0, 1.0, 1.0],
+        "length_penalty_type": "ratio",
+        "length_threshold": 1.25
+    },
     "trio_v3_unique_ratio_penalty_1.50": {
         "metrics": ["lexical_token_overlap_ref", "lexical_lcs_ratio", "lexical_unique_ngram_coverage_ref"],
         "weights": [1.0, 1.0, 1.0],
